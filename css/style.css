@@ -1105,3 +1105,17 @@ body.drawer-locked { overflow: hidden; }
   .cookie-banner { flex-direction: column; text-align: center; }
   .pull-quote { font-size: 1.5em; }
 }
+
+/* ---------- links page ---------- */
+
+.links-list { padding: 24px 0 140px; }
+.links-list .container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.links-list .btn-ghost {
+  width: 100%;
+  max-width: 420px;
+  text-align: center;
+}
