@@ -137,10 +137,24 @@
 
   /* ---------- cookie consent ---------- */
 
+  // AdSense only loads after the visitor accepts cookies. Decline (or no
+  // choice yet) means no Google ad script and no ad cookies.
+  var ADSENSE_SRC = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5496226725237252';
+  function loadAds() {
+    if (document.querySelector('script[src^="https://pagead2.googlesyndication.com"]')) return;
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = ADSENSE_SRC;
+    s.crossOrigin = 'anonymous';
+    document.head.appendChild(s);
+  }
+
+  var stored = null;
+  try { stored = window.localStorage.getItem('cookiesAccepted'); } catch (err) { /* private mode */ }
+  if (stored === 'true') loadAds();
+
   var banner = document.getElementById('cookieBanner');
   if (banner) {
-    var stored = null;
-    try { stored = window.localStorage.getItem('cookiesAccepted'); } catch (err) { /* private mode */ }
     if (stored === null) {
       banner.hidden = false;
     }
@@ -148,6 +162,7 @@
       btn.addEventListener('click', function () {
         var accepted = btn.getAttribute('data-cookie') === 'accept';
         try { window.localStorage.setItem('cookiesAccepted', accepted ? 'true' : 'false'); } catch (err) { /* private mode */ }
+        if (accepted) loadAds();
         banner.classList.add('is-dismissed');
         window.setTimeout(function () { banner.hidden = true; }, 550);
       });
