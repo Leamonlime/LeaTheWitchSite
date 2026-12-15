@@ -16,7 +16,7 @@ a little JavaScript, deployed on Cloudflare Pages.
 | `witchy-widgets-privacy.html` | Privacy policy for the Witchy Widgets Android app |
 | `post-template.html`, `ritual-template.html`, `recipe-template.html` | Templates for new pieces |
 
-Shop links redirect to [thedarkandwild.com](https://thedarkandwild.com), which runs
+Shop links redirect to [shop.leathewitch.com](https://shop.leathewitch.com), which runs
 on Shopify (see `_redirects`).
 
 ## How it's built and deployed
