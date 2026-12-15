@@ -89,8 +89,8 @@ function directoryHtml(showSent) {
 
     <div class="card-links">
       <a href="https://leathewitch.com" target="_blank" rel="noopener noreferrer"><span class="label">Website</span>leathewitch.com</a>
-      <a href="https://www.instagram.com/leathewitch/" target="_blank" rel="noopener noreferrer"><span class="label">Instagram</span>@leathewitch</a>
-      <a href="https://www.pinterest.com/leathewitch/" target="_blank" rel="noopener noreferrer"><span class="label">Pinterest</span>@leathewitch</a>
+      <a href="https://www.instagram.com/lea.the.witch/" target="_blank" rel="noopener noreferrer"><span class="label">Instagram</span>@lea.the.witch</a>
+      <a href="https://www.pinterest.com/leathewitch/" target="_blank" rel="noopener noreferrer"><span class="label">Pinterest</span>@lea.the.witch</a>
       <a href="https://github.com/Leamonlime" target="_blank" rel="noopener noreferrer"><span class="label">GitHub</span>Leamonlime</a>
       <a href="mailto:hello@leathewitch.com"><span class="label">Email</span>hello@leathewitch.com</a>
     </div>
