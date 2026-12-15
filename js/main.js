@@ -169,4 +169,81 @@
     });
   }
 
+  /* ---------- email signup (Kit) ---------- */
+
+  // Built here so the wording lives in one place for every page's footer.
+  // Posts straight to Kit, without loading Kit's own script.
+  var SIGNUP = {
+    action: 'https://app.kit.com/forms/10334939/subscriptions',
+    heading: 'Welcome!',
+    line: 'You\u2019ll get exclusive deals, product drops, and blog posts delivered straight to your inbox.',
+    button: 'Subscribe',
+    success: 'Thanks for signing up. Make sure you check your email to confirm your subscription.'
+  };
+
+  var footer = document.querySelector('.site-footer');
+  if (footer) {
+    var form = document.createElement('form');
+    form.className = 'signup';
+    form.id = 'signup';
+    form.method = 'post';
+    form.action = SIGNUP.action;
+
+    var addText = function (tag, cls, text) {
+      if (!text) return;
+      var el = document.createElement(tag);
+      el.className = cls;
+      el.textContent = text;
+      form.appendChild(el);
+    };
+    addText('h2', 'signup-heading', SIGNUP.heading);
+    addText('p', 'signup-line', SIGNUP.line);
+
+    var row = document.createElement('div');
+    row.className = 'signup-row';
+    var field = document.createElement('input');
+    field.type = 'email';
+    field.name = 'email_address';
+    field.required = true;
+    field.autocomplete = 'email';
+    field.placeholder = 'Email address';
+    field.setAttribute('aria-label', 'Email address');
+    var submit = document.createElement('button');
+    submit.type = 'submit';
+    submit.className = 'btn-ghost';
+    submit.textContent = SIGNUP.button;
+    row.appendChild(field);
+    row.appendChild(submit);
+    form.appendChild(row);
+
+    var status = document.createElement('p');
+    status.className = 'signup-status';
+    status.setAttribute('role', 'status');
+    form.appendChild(status);
+    footer.insertBefore(form, footer.firstChild);
+
+    form.addEventListener('submit', function (e) {
+      if (!window.fetch) return;
+      e.preventDefault();
+      submit.disabled = true;
+      fetch(form.action, {
+        method: 'POST',
+        headers: { Accept: 'application/json' },
+        body: new FormData(form)
+      }).then(function (res) { return res.json(); }).then(function (data) {
+        if (data.status === 'success') {
+          row.hidden = true;
+          status.textContent = SIGNUP.success;
+        } else if (data.status === 'quarantined' && data.url) {
+          window.location.href = data.url; // Kit wants a human check first
+        } else {
+          throw new Error('signup failed');
+        }
+      }).catch(function () {
+        submit.disabled = false;
+        form.submit(); // fall back to Kit's own page, which explains the problem
+      });
+    });
+  }
+
 })();
